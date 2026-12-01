@@ -9,15 +9,15 @@ import jakarta.ws.rs.core.MediaType;
 @Path("/guide")
 public class GuideTouristiqueResource {
     /**
-     * Renvoie le lieu reçu dans l’URL pour vérifier le paramètre de chemin.
+     * Renvoie le lieu reçu dans un tableau JSON.
      *
      * @param lieu ville ou pays
-     * @return nom du lieu
+     * @return tableau contenant le nom du lieu
      */
     @GET
     @Path("lieu/{ville_ou_pays}")
-    @Produces(MediaType.TEXT_PLAIN)
-    public String endroitsDeVisite(@PathParam("ville_ou_pays") String lieu) {
-        return lieu;
+    @Produces(MediaType.APPLICATION_JSON)
+    public String[] endroitsDeVisite(@PathParam("ville_ou_pays") String lieu) {
+        return new String[]{lieu};
     }
 }
